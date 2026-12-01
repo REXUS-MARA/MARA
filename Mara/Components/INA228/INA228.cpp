@@ -86,6 +86,7 @@ void INA228 ::Mara_INAStateMachine_action_doRead(SmId smId, Mara_INAStateMachine
 
     INAData INAData;
     Drv::I2cStatus status = this->read(&INAData);
+    Fw::ParamValid valid;
     if (status != Drv::I2cStatus::I2C_OK) {
         this->log_WARNING_HI_I2cError(this->m_address, status);
         this->INAStateMachine_sendSignal_error();
@@ -95,9 +96,9 @@ void INA228 ::Mara_INAStateMachine_action_doRead(SmId smId, Mara_INAStateMachine
         this->currentAverage += INAData.get_current();
         this->readings++;
         // check overcurrent
-        if (INAData.get_current() >= INA::MAX_CURRENT) {
+        if (INAData.get_current() >= this->paramGet_OVERCURRENT(valid)) {
             this->alertReadings++;
-            if (this->alertReadings >= INA::MAX_READINGS) {
+            if (this->alertReadings >= this->paramGet_OVERCURRENT_READINGS(valid)) {
                 this->log_WARNING_HI_overcurrent();
                 this->overcurrentAlert_out(0);
             }
