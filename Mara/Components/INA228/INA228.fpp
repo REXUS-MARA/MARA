@@ -20,6 +20,11 @@
             @ Telemetry reading for current/voltage data
             telemetry Reading: INAData
 
+            @ overcurrent protection
+            param OVERCURRENT: F32 default 2.5
+            param OVERCURRENT_READINGS: U8 default 2
+
+
             @ I2C error event, grandfathered in from LTR-303
             event I2cError(
                 address: U32,
@@ -55,6 +60,9 @@
 
             @ Enables Telemetry
             import Fw.Channel
+
+            param get port prmGetOut
+            param set port prmSetOut
 
             @data products for storing the current voltage sensor readings
             product record INARecord: INADataTimed id 0
