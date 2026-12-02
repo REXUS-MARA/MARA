@@ -1,12 +1,11 @@
 
-<dashboard-box >
+<dashboard-box>
     <dashboard-row>
         <dashboard-box title="Signals GPIO">
-            <filter-text="gpioWatcher"/>
-            <channel-table items-shown="gpioWatcher.LOState,gpioWatcher.SOEState,gpioWatcher.EODSState"/> 
+            <channel-table items-shown="Mara.gpioWatcher.LOState Mara.gpioWatcher.SOEState Mara.gpioWatcher.EODSState" />
         </dashboard-box>
     </dashboard-row>
-        <dashboard-box title="Signals Orchestrator">
-            <channel-table items-shown=""/> <-- Test mode and maybe Phase -->
-        </dashboard-box>
+    <dashboard-box title="Signals Orchestrator">
+        <channel-table items-shown="orchestrator.Mode orchestrator.PhaseSeconds"/>
+    </dashboard-box>
 </dashboard-box>
